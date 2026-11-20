@@ -200,6 +200,40 @@
     nav.main-nav.open{ display:block; }
     nav.main-nav ul{ display:flex; flex-direction:column; gap:.7em; padding:1em 0 .4em; }
   }
+
+  /* ---------- report link box ---------- */
+  .report-link{
+    position:relative; overflow:hidden;
+    display:flex; align-items:center; gap:1.2em;
+    max-width: 640px; margin: 0 auto 3em;
+    background:#fff; border:1px solid var(--line); border-radius: 18px;
+    padding: 1.3em 1.6em;
+    box-shadow: 0 18px 40px -30px rgba(22,33,62,.35);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .report-link::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background: linear-gradient(180deg, var(--aurora-1), var(--aurora-2), var(--aurora-3));
+  }
+  .report-link:hover{
+    transform: translateY(-3px); border-color: var(--sky-deep);
+    box-shadow: 0 22px 36px -26px rgba(22,33,62,.45);
+  }
+  .report-icon{
+    flex:0 0 52px; height:52px; display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem; border-radius: 14px; background: var(--sky-pale);
+  }
+  .report-text{ flex:1; min-width:0; }
+  .report-tag{
+    display:block; font-size:.66rem; letter-spacing:.16em; text-transform:uppercase; color: var(--sky-deep);
+  }
+  .report-title{
+    display:block; font-family: "Zen Old Mincho","Shippori Mincho", serif;
+    font-size:1.1rem; color: var(--ink); line-height:1.5; margin:.1em 0 .2em;
+  }
+  .report-desc{ display:block; font-size:.8rem; color: var(--ink-soft); line-height:1.7; }
+  .report-arrow{ color: var(--sky-deep); font-size:1.4rem; transition: transform .25s ease; }
+  .report-link:hover .report-arrow{ transform: translateX(4px); }
 </style>
 </head>
 <body>
@@ -247,6 +281,16 @@
     <div class="gallery-intro">
       <p>写真の代わりに、印象に残った場面を簡単なイラストで残しています。カテゴリで絞り込めます。</p>
     </div>
+
+    <a class="report-link" href="report1.html">
+      <div class="report-icon" aria-hidden="true">❄️</div>
+      <div class="report-text">
+        <span class="report-tag">Report 01</span>
+        <span class="report-title">ウィンタースポーツの一覧メモ</span>
+        <span class="report-desc">冬季競技の種目をまとめた一覧ノートです。</span>
+      </div>
+      <span class="report-arrow" aria-hidden="true">›</span>
+    </a>
 
     <div class="filters" role="group" aria-label="カテゴリで絞り込む">
       <button class="filter-btn active" data-filter="all">すべて</button>
